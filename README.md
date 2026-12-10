@@ -84,6 +84,18 @@ archive.glob("file*.txt", { cwd: __dirname });
 archive.finalize();
 ```
 
+## Reliability
+
+Missing source files, unreadable sources, and source streams that fail or close
+before they finish are fatal. The archive emits an `error` event, `finalize()`
+rejects, and the archive is not finalized, so a partial output is never presented
+as a complete package.
+
+Entries with duplicate names are kept as separate entries. The first entry keeps
+the requested name and later entries are made unique (for example `report.txt`
+becomes `report (1).txt`), with a `DUPLICATEENTRY` warning emitted for each
+rename.
+
 ## Formats
 
 Archiver ships with out of the box support for TAR and ZIP archives.
