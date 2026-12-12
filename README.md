@@ -84,6 +84,17 @@ archive.glob("file*.txt", { cwd: __dirname });
 archive.finalize();
 ```
 
+## Reproducibility
+
+Entries are written in append order even when file statistics complete
+out of order. Repeating a batch with the same inputs and timestamps therefore
+produces byte-identical output.
+
+ZIP local file headers contain the final CRC-32 and sizes, so strict
+sequential readers can verify the first entry before the rest of the archive
+has arrived. Buffer inputs are compressed as they are appended and queued in
+compact payload slabs to keep large batches within bounded memory.
+
 ## Formats
 
 Archiver ships with out of the box support for TAR and ZIP archives.
